@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>贝贝在重庆 · 山城行走手册</title>
+<style>
+:root{
+  --paper:#f4f1ea; --paper2:#ebe6da; --ink:#1e1d1a; --ink2:#5c5850;
+  --red:#b93a2b; --red-d:#8f2a1e; --jade:#3d6b5e; --line:rgba(30,29,26,.14);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+/* ── 顶部细导航 ── */
+.top{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{height:68px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
+.brand .txt{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.5px}
+.brand em{font-style:normal;color:var(--red)}
+.brand small{font-family:var(--sans);font-size:11px;color:var(--ink2);font-weight:400;letter-spacing:1px;margin-left:4px}
+.nav{display:flex;gap:28px;font-size:13px;color:var(--ink2);margin-left:auto}
+.nav a:hover{color:var(--red)}
+.nav a.on{color:var(--ink);border-bottom:2px solid var(--red);padding-bottom:3px}
+.header-live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--paper);background:var(--red);padding:8px 14px;white-space:nowrap;transition:.2s}
+.header-live:hover{background:var(--red-d)}
+.header-live .dot{width:6px;height:6px;background:#b7e4a8;border-radius:50%}
+@media(max-width:900px){.brand small{display:none}.nav{gap:16px}}
+@media(max-width:640px){
+  .nav{gap:10px;font-size:11px;white-space:nowrap}
+  .nav a{white-space:nowrap}
+  .brand .txt{font-size:14px}
+  .brand img{width:32px;height:32px}
+  .top .wrap{height:56px;gap:10px}
+  .header-live{font-size:0;padding:8px 10px}
+  .header-live .dot{width:7px;height:7px}
+}
+
+/* ── Hero ── */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,5.4vw,68px);line-height:1.18;font-weight:700;letter-spacing:1px}
+.hero h1 span{display:block;color:var(--red)}
+.hero .kicker{font-size:12px;letter-spacing:3px;color:var(--ink2);margin-bottom:18px;text-transform:uppercase}
+.hero .lead{margin:22px 0 26px;font-size:15px;color:var(--ink2);max-width:430px;line-height:1.9}
+.hero .lead b{color:var(--ink);font-weight:600}
+.hero-meta{display:flex;gap:22px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px;max-width:430px}
+.hero-meta b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.3}
+.hero-pic{position:relative}
+.hero-pic img{width:100%;height:440px;object-fit:cover;filter:saturate(.85) contrast(1.02)}
+.hero-pic .seal{position:absolute;left:-18px;bottom:-18px;width:92px;height:92px;background:var(--red);color:#fff;font-family:var(--serif);font-size:15px;line-height:1.35;display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:2px;transform:rotate(-4deg);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero-pic img{height:300px}.hero-pic .seal{left:16px}}
+
+/* ── 通用区块头 ── */
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+.sec-h .no{font-family:var(--serif);font-size:34px;color:var(--red);line-height:1}
+.sec-h h2{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:1px}
+.sec-h .sub{font-size:12px;color:var(--ink2);margin-left:auto;letter-spacing:1px}
+
+/* ── 路线选择 ── */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:0}
+.tab{padding:12px 26px;font-size:14px;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.route-panel{display:none;padding-top:30px}
+.route-panel.on{display:block}
+.route-top{display:grid;grid-template-columns:1fr 300px;gap:36px;margin-bottom:30px}
+.route-top h3{font-family:var(--serif);font-size:24px;margin-bottom:8px}
+.route-top p{color:var(--ink2);font-size:14px;line-height:1.9}
+.route-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.route-facts div{background:var(--paper);padding:12px 16px}
+.route-facts span{font-size:11px;color:var(--ink2);display:block}
+.route-facts b{font-family:var(--serif);font-size:19px}
+@media(max-width:760px){.route-top{grid-template-columns:1fr}}
+.tl{border-left:2px solid var(--red);margin-left:8px;padding-left:28px}
+.day{position:relative;margin-bottom:26px}
+.day::before{content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;background:var(--red);border:3px solid var(--paper);border-radius:50%}
+.day h4{font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.day h4 small{font-family:var(--sans);font-size:11px;color:var(--ink2);font-weight:400;margin-left:10px}
+.day .path{font-size:14px;color:var(--ink);line-height:2}
+.day .path i{font-style:normal;color:var(--red);margin:0 6px}
+.day .note{font-size:12px;color:var(--ink2);margin-top:4px}
+
+/* ── 景点 ── */
+.spots{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}
+.spot{cursor:pointer}
+.spot-img{position:relative;overflow:hidden;background:var(--paper2)}
+.spot-img img{width:100%;height:230px;object-fit:cover;transition:transform .5s;filter:saturate(.85)}
+.spot:hover .spot-img img{transform:scale(1.04)}
+.spot-img .cnt{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.62);color:#fff;font-size:10px;padding:3px 8px;letter-spacing:1px}
+.spot-body{padding:14px 0 0}
+.spot-body h3{font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.spot-body .tags{font-size:11px;color:var(--red);letter-spacing:1px;margin-bottom:6px}
+.spot-body p{font-size:13px;color:var(--ink2);line-height:1.8}
+@media(max-width:760px){.spots{grid-template-columns:1fr 1fr;gap:22px 14px}.spot-img img{height:180px}}
+
+/* ── 关于贝贝 ── */
+.about{background:var(--ink);color:var(--paper);padding:56px 0}
+.about .grid{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+/* 贝贝单张头像照 */
+.portrait{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.portrait img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:saturate(.82) contrast(1.02)}
+.portrait figcaption{position:absolute;left:0;bottom:0;right:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-family:var(--serif);font-size:13px;letter-spacing:1px}
+.stamp{position:absolute;right:10px;top:10px;background:var(--red);color:#fff;font-size:10px;padding:5px 9px;letter-spacing:1px;z-index:2}
+/* 路线内容区：左时间轴 + 右竖版视频 */
+.route-body{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:start;padding-right:56px}
+.video-box{position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;cursor:pointer;background:#000}
+.video-box img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.88);transition:transform .4s}
+.video-box:hover img{transform:scale(1.03)}
+.video-box .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(185,58,43,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.video-box .play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+.video-box .cap{position:absolute;left:0;bottom:0;right:0;padding:38px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.86));font-family:var(--serif);font-size:13px;letter-spacing:.5px;color:#fff;line-height:1.5}
+.video-box .cap small{display:block;font-family:var(--sans);font-size:10px;color:#ccc;letter-spacing:.5px;margin-top:4px}
+.video-box .dur{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:3px 7px}
+@media(max-width:860px){.route-body{grid-template-columns:1fr;padding-right:0}.video-box{max-width:260px;margin:0 auto 24px}}
+/* 视频播放弹窗 */
+.vmask{position:fixed;inset:0;background:rgba(15,14,12,.9);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.vmask.on{display:flex}
+.vmodal{position:relative;background:#000;display:flex;gap:0;max-width:min(92vw,840px)}
+.vmodal iframe{width:min(60vw,480px);height:min(78vh,780px);border:0;display:block}
+.vstage{position:relative;width:min(60vw,480px);height:min(78vh,780px);background:#000;cursor:pointer}
+.vstage img{width:100%;height:100%;object-fit:cover;filter:saturate(.88)}
+.vstage .bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(185,58,43,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.vstage .bigplay::after{content:"";border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.vstage .tip{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:12px;text-align:center}
+.vmodal .aside{width:240px;padding:28px 22px;color:#eee;display:flex;flex-direction:column;justify-content:center;background:#191817}
+.vmodal .aside h4{font-family:var(--serif);font-size:20px;margin-bottom:12px;color:#fff;line-height:1.5}
+.vmodal .aside p{font-size:12px;color:#aaa;line-height:1.9;margin-bottom:22px}
+.vmodal .aside a{display:inline-block;background:var(--red);color:#fff;font-size:12px;padding:10px 14px;text-align:center}
+.vmodal .x{position:absolute;right:-14px;top:-14px;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;font-size:20px;line-height:34px;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+@media(max-width:700px){.vmodal{flex-direction:column;max-width:92vw}.vmodal iframe,.vstage{width:min(86vw,420px);height:min(62vh,600px)}.vmodal .aside{width:auto;padding:16px}.vmodal .aside h4{font-size:16px;margin-bottom:8px}.vmodal .aside p{display:none}.vmodal .aside a{margin-top:8px}}
+.about h2{font-family:var(--serif);font-size:28px;margin-bottom:6px}
+.about .role{color:#c9a86a;font-size:12px;letter-spacing:2px;margin-bottom:20px}
+.about p{color:#d5d0c5;font-size:14px;line-height:2;max-width:620px;margin-bottom:12px}
+.about .facts{display:flex;gap:36px;margin:24px 0 28px;flex-wrap:wrap}
+.about .facts div span{display:block;font-size:11px;color:#9a9488}
+.about .facts div b{font-family:var(--serif);font-size:24px;color:#fff}
+.wx-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;padding:13px 24px;font-size:14px;letter-spacing:1px;transition:.2s}
+.wx-btn:hover{background:var(--red-d)}
+.wx-btn .dot{width:7px;height:7px;background:#7ddba0;border-radius:50%}
+@media(max-width:760px){.about .grid{grid-template-columns:1fr;gap:28px}.portrait{max-width:260px}}
+
+/* ── 底部 ── */
+.foot{padding:34px 0 44px;font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a:hover{color:var(--red)}
+
+/* 图片灯箱 */
+.lb{position:fixed;inset:0;background:rgba(20,19,17,.93);display:none;align-items:center;justify-content:center;z-index:100;padding:40px}
+.lb.on{display:flex}
+.lb img{max-width:82vw;max-height:76vh;object-fit:contain;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.lb .x{position:absolute;top:20px;right:30px;color:#fff;font-size:34px;cursor:pointer;z-index:2}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:52px;text-align:center;cursor:pointer;z-index:2;user-select:none}
+.lb .nav:hover{background:var(--red)}
+.lb .prev{left:22px}
+.lb .next{right:22px}
+.lb .count{position:absolute;bottom:52px;left:0;right:0;text-align:center;color:#bbb;font-size:12px;letter-spacing:2px}
+.lb .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font-family:var(--serif);font-size:15px;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://www.douyin.com/user/MS4wLjABAAAARf4dEE_2-VuZRB6bGGcogDDpTrD8hOLirCseIUssn44" target="_blank" rel="noopener" class="brand" title="贝贝在重庆 · 视频号">
+      <img src="assets/beibei_avatar.jpg" alt="贝贝在重庆头像">
+      <span class="txt">贝贝<em>在</em>重庆<small>山城行走手册</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#routes" class="on">行程路线</a>
+      <a href="#spots">景点攻略</a>
+      <a href="#about">关于贝贝</a>
+    </nav>
+    <a href="https://www.douyin.com/user/MS4wLjABAAAARf4dEE_2-VuZRB6bGGcogDDpTrD8hOLirCseIUssn44" target="_blank" rel="noopener" class="header-live"><span class="dot"></span>视频号 @贝贝在重庆</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">CHONGQING · 8D CITY GUIDE</div>
+      <h1>山城不大，<br><span>但值得慢一点。</span></h1>
+      <p class="lead">我是贝贝，在重庆带路第六年。这里没有"必去十大景点"的催命清单，只有我反复走过、觉得<b>确实值得停一停</b>的路线。几号到、几个人、想去江边还是山里——照着选就行。</p>
+      <div class="hero-meta">
+        <div><b>6 年</b>带路经验</div>
+        <div><b>300+</b>条路线走过</div>
+        <div><b>4.9</b>平均分</div>
+      </div>
+    </div>
+    <div class="hero-pic">
+      <img src="assets/hongyadong2.jpg" alt="洪崖洞夜景">
+      <div class="seal">山城<br>行走</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="routes">
+  <div class="wrap">
+    <div class="sec-h"><span class="no">01</span><h2>行程路线</h2><span class="sub">选几天，看对应视频</span></div>
+    <div class="tabs">
+      <div class="tab on" data-r="r3">3 天 · 市区精华</div>
+      <div class="tab" data-r="r4">4 天 · 加一天武隆</div>
+      <div class="tab" data-r="r5">5 天 · 山里多待会</div>
+    </div>
+
+    <div class="route-panel on" id="r3">
+      <div class="route-top">
+        <div><h3>三天，把市区走透</h3><p>适合第一次来、周末加一天假的人。不早起、不赶场，每天两三个点，留够在江边发呆的时间。第一天上午到、第三天下午走，刚刚好。</p></div>
+        <div class="route-facts"><div><span>建议天数</span><b>3 天 2 晚</b></div><div><span>人均花费</span><b>¥800 上下</b></div><div><span>步行强度</span><b>中等偏轻</b></div><div><span>最佳季节</span><b>3–10 月</b></div></div>
+      </div>
+      <div class="route-body">
+      <div class="tl">
+        <div class="day"><h4>Day 1 <small>抵达 · 山城初见</small></h4><div class="path">解放碑 <i>→</i> 八一路好吃街 <i>→</i> 洪崖洞（19:00 亮灯）</div><div class="note">住解放碑附近，放完行李走路就能到。洪崖洞别挤一楼，去十一楼马路对面拍全景。</div></div>
+        <div class="day"><h4>Day 2 <small>穿楼 · 老街 · 夜景</small></h4><div class="path">李子坝观景台 <i>→</i> 鹅岭二厂 <i>→</i> 山城步道 <i>→</i> 长江索道 <i>→</i> 南滨路</div><div class="note">索道提前在小程序约，旺季排队一小时起。傍晚坐一趟看落日，出来正好南滨路吃夜宵。</div></div>
+        <div class="day"><h4>Day 3 <small>古镇 · 返程</small></h4><div class="path">磁器口 <i>→</i> 白公馆 / 渣滓洞 <i>→</i> 返程</div><div class="note">磁器口早上九点前到人少。下午按返程时间二选一，别两个都硬塞。</div></div>
+      </div>
+      <div class="video-box" data-vid="7660846441992113434" role="button" tabindex="0">
+        <img src="assets/real_cover_766084.jpg" alt="暑假来重庆玩4天 官方封面">
+        <span class="dur">▶ 抖音视频</span>
+        <span class="play"></span>
+        <span class="cap">3 天怎么玩 · 保姆级攻略参考<small>点击播放 · 视频号 @贝贝在重庆</small></span>
+      </div>
+      </div>
+    </div>
+
+    <div class="route-panel" id="r4">
+      <div class="route-top">
+        <div><h3>四天，留一天给天生三桥</h3><p>市区三天照旧，第四天包一天去武隆。天坑、溶洞、栈道是重庆周边最出片的一段，但来回四个小时车程，不值得赶时间的人别硬去。</p></div>
+        <div class="route-facts"><div><span>建议天数</span><b>4 天 3 晚</b></div><div><span>人均花费</span><b>¥1100 左右</b></div><div><span>步行强度</span><b>中等</b></div><div><span>适合</span><b>爱自然景观</b></div></div>
+      </div>
+      <div class="route-body">
+      <div class="tl">
+        <div class="day"><h4>Day 1 <small>抵达 · 山城初见</small></h4><div class="path">解放碑 <i>→</i> 八一路 <i>→</i> 洪崖洞夜景</div><div class="note">和三天版一样，先适应这座城市的坡度。</div></div>
+        <div class="day"><h4>Day 2 <small>穿楼 · 老街 · 夜景</small></h4><div class="path">李子坝 <i>→</i> 鹅岭二厂 <i>→</i> 山城步道 <i>→</i> 长江索道 <i>→</i> 南滨路</div><div class="note">这天台阶多，穿双好走的鞋。</div></div>
+        <div class="day"><h4>Day 3 <small>武隆天生三桥一日</small></h4><div class="path">重庆 <i>→</i> 武隆 <i>→</i> 天生三桥 <i>→</i> 返回市区</div><div class="note">门票加换乘约 ¥135。早班出发，下午四点前回城，别赶夜路。</div></div>
+        <div class="day"><h4>Day 4 <small>古镇 · 返程</small></h4><div class="path">磁器口 <i>→</i> 十八梯 <i>→</i> 返程</div><div class="note">最后一天别排远的，留半天机动时间给返程。</div></div>
+      </div>
+      <div class="video-box" data-vid="7655295172586461171" role="button" tabindex="0">
+        <img src="assets/fullcover_16.jpg" alt="来重庆正确的游玩顺序">
+        <span class="dur">▶ 抖音视频</span>
+        <span class="play"></span>
+        <span class="cap">4 天怎么玩 · 游玩顺序少走弯路<small>点击播放 · 视频号 @贝贝在重庆</small></span>
+      </div>
+      </div>
+    </div>
+
+    <div class="route-panel" id="r5">
+      <div class="route-top">
+        <div><h3>五天，山里多待一会儿</h3><p>四天版再加一天仙女山或乌江画廊。适合带老人小孩、不想每天换酒店的人——武隆住一晚，第二天慢悠悠回。</p></div>
+        <div class="route-facts"><div><span>建议天数</span><b>5 天 4 晚</b></div><div><span>人均花费</span><b>¥1500 上下</b></div><div><span>步行强度</span><b>轻松</b></div><div><span>适合</span><b>家庭 / 慢游</b></div></div>
+      </div>
+      <div class="route-body">
+      <div class="tl">
+        <div class="day"><h4>Day 1 <small>抵达 · 解放碑</small></h4><div class="path">解放碑 <i>→</i> 八一路 <i>→</i> 洪崖洞</div><div class="note">第一天轻松点，晚上早睡。</div></div>
+        <div class="day"><h4>Day 2 <small>市区经典</small></h4><div class="path">李子坝 <i>→</i> 鹅岭二厂 <i>→</i> 山城步道 <i>→</i> 长江索道 <i>→</i> 南滨路</div><div class="note">这天走完，市区的精华基本齐了。</div></div>
+        <div class="day"><h4>Day 3 <small>前往武隆</small></h4><div class="path">重庆 <i>→</i> 武隆 <i>→</i> 天生三桥 <i>→</i> 住武隆</div><div class="note">住景区附近，晚上很安静。</div></div>
+        <div class="day"><h4>Day 4 <small>仙女山 / 乌江画廊</small></h4><div class="path">仙女山草原 <i>或</i> 乌江画廊 <i>→</i> 返回重庆</div><div class="note">带小孩选仙女山，喜欢山水选乌江画廊，别都要。</div></div>
+        <div class="day"><h4>Day 5 <small>磁器口 · 返程</small></h4><div class="path">磁器口 <i>→</i> 十八梯 <i>→</i> 返程</div><div class="note">买点伴手礼，慢慢走。</div></div>
+      </div>
+      <div class="video-box" data-vid="7691654088311841198" role="button" tabindex="0">
+        <img src="assets/fullcover_12.jpg" alt="重庆精华景点都在周边">
+        <span class="dur">▶ 抖音视频</span>
+        <span class="play"></span>
+        <span class="cap">5 天怎么玩 · 周边精华慢慢逛<small>点击播放 · 视频号 @贝贝在重庆</small></span>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="spots">
+  <div class="wrap">
+    <div class="sec-h"><span class="no">02</span><h2>景点攻略</h2><span class="sub">点主图可切换看多张照片</span></div>
+    <div class="spots">
+      <div class="spot" data-gallery="assets/hongyadong.jpg,assets/hongyadong3.jpg,assets/hongya4.jpg,assets/hongyadong2.jpg" data-name="洪崖洞">
+        <div class="spot-img"><img src="assets/hongyadong.jpg" alt="洪崖洞"><span class="cnt">4 张</span></div>
+        <div class="spot-body"><div class="tags">免费 · 夜景 · 1.5 小时</div><h3>洪崖洞</h3><p>19 点灯亮，11 楼马路对面是拍全景的位置。楼里商业化重，拍完照往外走两条街吃火锅更实在。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/liziba.png" data-name="李子坝轻轨穿楼">
+        <div class="spot-img"><img src="assets/liziba.png" alt="李子坝轻轨穿楼"></div>
+        <div class="spot-body"><div class="tags">免费 · 打卡 · 30 分钟</div><h3>李子坝轻轨穿楼</h3><p>观景平台在站台旁边，几分钟一趟车。拍完顺着坡走下去就是鹅岭，顺路。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/jiefangbei.jpg,assets/jiefangbei2.jpg" data-name="解放碑">
+        <div class="spot-img"><img src="assets/jiefangbei.jpg" alt="解放碑"><span class="cnt">2 张</span></div>
+        <div class="spot-body"><div class="tags">免费 · 市中心 · 1 小时</div><h3>解放碑</h3><p>住这附近最方便，走路能到洪崖洞和八一路。碑本身看十分钟够了，重点是当落脚点。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/cableway.jpg" data-name="长江索道">
+        <div class="spot-img"><img src="assets/cableway.jpg" alt="长江索道"></div>
+        <div class="spot-body"><div class="tags">¥20 起 · 需预约 · 40 分钟</div><h3>长江索道</h3><p>单程 20、往返 30，小程序提前约。傍晚那趟能看到两岸亮灯，比白天值。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/ciqikou3.jpg,assets/ciqikou2.jpg" data-name="磁器口">
+        <div class="spot-img"><img src="assets/ciqikou3.jpg" alt="磁器口"><span class="cnt">2 张</span></div>
+        <div class="spot-body"><div class="tags">免费 · 古镇 · 2 小时</div><h3>磁器口</h3><p>九点前来人少，主街越走越挤。往旁边的巷子里拐，反而能看见老房子的样子。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/wulong3.png,assets/wulong2.jpg" data-name="武隆天生三桥">
+        <div class="spot-img"><img src="assets/wulong3.png" alt="武隆天生三桥"><span class="cnt">2 张</span></div>
+        <div class="spot-body"><div class="tags">约 ¥135 · 一日 · 3 小时</div><h3>武隆天生三桥</h3><p>门票加换乘约 135，往返车程四小时。天坑里的栈道走起来不累，但全程没遮阴，夏天注意防晒。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/huguang.jpg" data-name="湖广会馆">
+        <div class="spot-img"><img src="assets/huguang.jpg" alt="湖广会馆"></div>
+        <div class="spot-body"><div class="tags">¥25 · 古建 · 1 小时</div><h3>湖广会馆</h3><p>黄墙灰瓦的清代会馆，紧挨东水门。游客不多，适合避开人潮慢慢看建筑细节。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/zhazidong.jpg" data-name="渣滓洞">
+        <div class="spot-img"><img src="assets/zhazidong.jpg" alt="渣滓洞"></div>
+        <div class="spot-body"><div class="tags">免费 · 历史 · 1 小时</div><h3>渣滓洞</h3><p>和白公馆顺路，留一小时够了。史料沉重，带小孩的话可以先讲点背景再去。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/nanbin.jpg" data-name="南滨路夜景">
+        <div class="spot-img"><img src="assets/nanbin.jpg" alt="南滨路夜景"></div>
+        <div class="spot-body"><div class="tags">免费 · 夜景 · 1 小时</div><h3>南滨路夜景</h3><p>正对渝中半岛，不用挤洪崖洞也能看到整片亮灯。江风大，冬天多穿点。</p></div>
+      </div>
+      <div class="spot" data-gallery="assets/hotpot.jpg" data-name="重庆火锅">
+        <div class="spot-img"><img src="assets/hotpot.jpg" alt="重庆火锅"></div>
+        <div class="spot-body"><div class="tags">人均 ¥80 · 2 小时 · 必吃</div><h3>重庆火锅</h3><p>别一上来就点特辣，外地人先从微辣锅底试。居民楼下的老店比景区门口的实惠得多。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <figure class="portrait">
+      <img src="assets/beibei_avatar.jpg" alt="贝贝在重庆">
+      <figcaption>贝贝 · @贝贝在重庆</figcaption>
+      <div class="stamp">带路中</div>
+    </figure>
+    <div>
+      <h2>关于贝贝</h2>
+      <div class="role">LOCAL GUIDE · CHONGQING</div>
+      <p>我在重庆出生、长大，二十岁出头开始带人走这座城。一开始是朋友的朋友来找，后来就一直做下来了。到现在第六年，走过的路线三百多条，每次路过江边还是觉得好看。</p>
+      <p>我不太相信"三天打卡十二个景点"那种玩法。重庆的坡多、岔路多，赶起来人很累。所以我做的路线都留了空隙——给你在江边站一会儿、为一碗小面多走两条街的余地。</p>
+      <div class="facts">
+        <div><span>带路年头</span><b>6 年</b></div>
+        <div><span>走过路线</span><b>300+</b></div>
+        <div><span>平均评分</span><b>4.9</b></div>
+      </div>
+      <a class="wx-btn" href="https://www.douyin.com/user/MS4wLjABAAAARf4dEE_2-VuZRB6bGGcogDDpTrD8hOLirCseIUssn44" target="_blank" rel="noopener"><span class="dot"></span>去视频号看我 · @贝贝在重庆</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <div>贝贝在重庆 · 山城行走手册　|　路线和价格按 2026 年 11 月整理，出行前再确认一下。</div>
+  <div><a href="https://www.douyin.com/user/MS4wLjABAAAARf4dEE_2-VuZRB6bGGcogDDpTrD8hOLirCseIUssn44" target="_blank">视频号</a>　·　<a href="#routes">回到顶部</a></div>
+</footer>
+
+<div class="lb" id="lb">
+  <span class="x" id="lbclose">×</span>
+  <span class="nav prev" id="lbprev">‹</span>
+  <img id="lbimg" src="" alt="">
+  <span class="nav next" id="lbnext">›</span>
+  <div class="count" id="lbcount"></div>
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<!-- 视频播放弹窗 -->
+<div class="vmask" id="vmask">
+  <div class="vmodal">
+    <span class="x" id="vclose">×</span>
+    <div class="vstage" id="vstage"><img id="vposter" src="" alt="视频封面"><span class="bigplay"></span><span class="tip">点封面在页面内播放</span></div>
+    <iframe id="vframe" src="" allowfullscreen allow="autoplay; encrypted-media" style="display:none"></iframe>
+    <div class="aside">
+      <h4 id="vtitle">贝贝带你逛重庆</h4>
+      <p>点封面后视频会在本页播放。若播放器未能加载，可点下方按钮去视频号观看完整内容。</p>
+      <a id="vlink" href="#" target="_blank" rel="noopener">去视频号看 ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// 路线切换
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.route-panel').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById(t.dataset.r).classList.add('on');
+  });
+});
+// 景点多图切换
+var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcount=document.getElementById('lbcount'),lbcap=document.getElementById('lbcap');
+var gal=[],gi=0,gname='';
+function showImg(){if(!gal.length)return;lbimg.src=gal[gi];lbcount.textContent=(gi+1)+' / '+gal.length;lbcap.textContent=gname;}
+function openGal(s){gal=s.dataset.gallery.split(',');gname=s.dataset.name;gi=0;showImg();lb.classList.add('on');document.body.style.overflow='hidden';}
+function closeGal(){lb.classList.remove('on');document.body.style.overflow='';}
+function stepGal(d){if(!gal.length)return;gi=(gi+d+gal.length)%gal.length;showImg();}
+document.querySelectorAll('.spot').forEach(function(s){s.addEventListener('click',function(){openGal(s)})});
+document.getElementById('lbprev').addEventListener('click',function(e){e.stopPropagation();stepGal(-1)});
+document.getElementById('lbnext').addEventListener('click',function(e){e.stopPropagation();stepGal(1)});
+document.getElementById('lbclose').addEventListener('click',closeGal);
+lb.addEventListener('click',function(e){if(e.target===lb)closeGal()});
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='ArrowLeft')stepGal(-1);
+  else if(e.key==='ArrowRight')stepGal(1);
+  else if(e.key==='Escape')closeGal();
+});
+// 视频弹窗播放（抖音官方播放器，不跳转）
+var vmask=document.getElementById('vmask'),vframe=document.getElementById('vframe'),vlink=document.getElementById('vlink'),vtitle=document.getElementById('vtitle'),vstage=document.getElementById('vstage'),vposter=document.getElementById('vposter');
+function closeVideo(){vmask.classList.remove('on');vframe.src='about:blank';vframe.style.display='none';vstage.style.display='block';document.body.style.overflow=''}
+document.querySelectorAll('.video-box').forEach(function(b){
+  function open(){
+    var v=b.dataset.vid;
+    vtitle.textContent=b.querySelector('.cap').firstChild.textContent;
+    vposter.src=b.querySelector('img').src;
+    vlink.href='https://www.douyin.com/video/'+v;
+    vstage.style.display='block';vframe.style.display='none';vframe.src='about:blank';
+    vstage.onclick=function(){vframe.src='https://www.douyin.com/player/web/'+v+'?autoplay=1';vframe.style.display='block';vstage.style.display='none'};
+    vmask.classList.add('on');document.body.style.overflow='hidden';
+  }
+  b.addEventListener('click',open);
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+document.getElementById('vclose').addEventListener('click',closeVideo);
+vmask.addEventListener('click',function(e){if(e.target===vmask)closeVideo()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vmask.classList.contains('on'))closeVideo()});
+// 滚动联动导航高亮
+var secs=[{id:'routes',a:document.querySelector('.nav a[href="#routes"]')},
+          {id:'spots',a:document.querySelector('.nav a[href="#spots"]')},
+          {id:'about',a:document.querySelector('.nav a[href="#about"]')}];
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+120,cur=secs[0];
+  secs.forEach(function(s){var el=document.getElementById(s.id);if(el&&el.offsetTop<=y)cur=s});
+  secs.forEach(function(s){s.a.classList.toggle('on',s===cur)});
+},{passive:true});
+document.querySelectorAll('.nav a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('on')});
+    a.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
