@@ -506,6 +506,20 @@ a{color:inherit;text-decoration:none}
 .header-live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--paper);background:var(--red);padding:8px 14px;white-space:nowrap;transition:.2s}
 .header-live:hover{background:var(--red-d)}
 .header-live .dot{width:6px;height:6px;background:#b7e4a8;border-radius:50%}
+/* ── 页眉：联系贝贝（微信二维码） ── */
+.header-wechat{display:flex;align-items:center;gap:9px;background:none;border:1px solid var(--red);color:var(--red);padding:4px 12px 4px 5px;cursor:pointer;font-family:var(--sans);font-size:12.5px;line-height:1.3;white-space:nowrap;transition:.18s}
+.header-wechat:hover{background:var(--red);color:#fff}
+.header-wechat img{width:34px;height:34px;object-fit:cover;object-position:center 38%;border:1px solid var(--line)}
+.header-wechat span{display:flex;flex-direction:column;text-align:left;font-weight:600;letter-spacing:.5px}
+.header-wechat small{font-size:10px;font-weight:400;opacity:.7;letter-spacing:1px;margin-top:1px}
+/* 二维码大图弹层 */
+.wxmask{position:fixed;inset:0;z-index:200;background:rgba(30,29,26,.62);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px)}
+.wxmask.on{display:flex}
+.wxcard{position:relative;background:var(--paper);padding:26px 30px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.wxcard .x{position:absolute;top:8px;right:12px;font-size:26px;line-height:1;color:var(--ink2);cursor:pointer}
+.wxcard img{width:100%;max-width:280px;margin:0 auto;display:block}
+.wxcard h4{font-family:var(--serif);font-size:18px;margin:10px 0 3px}
+.wxcard p{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.7}
 @media(max-width:900px){.brand small{display:none}.nav{gap:16px}}
 @media(max-width:640px){
   .nav{gap:10px;font-size:11px;white-space:nowrap}
@@ -679,6 +693,9 @@ a{color:inherit;text-decoration:none}
   .fact-row{grid-template-columns:1fr;gap:10px}
   .burger{display:flex}
   .header-live{display:none}
+  .header-wechat span{display:none}
+  .header-wechat{padding:3px;margin-left:auto;gap:0}
+  .header-wechat img{width:32px;height:32px}
   .nav{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
        background:rgba(244,241,234,.98);backdrop-filter:blur(10px);
        border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .28s ease}
@@ -696,6 +713,8 @@ a{color:inherit;text-decoration:none}
   .spot-img img{height:180px}
   .qa dt{font-size:15.5px}
   .qa dd{font-size:14px}
+  .fm span{white-space:normal;word-break:break-all}
+  .fact-row dt b,.fact-row dt .en{word-break:break-word}
 }
 </style>
 </head>
@@ -716,6 +735,10 @@ a{color:inherit;text-decoration:none}
       <a href="#faq">问答</a>
       <a href="#about">关于贝贝</a>
     </nav>
+    <button class="header-wechat" id="wechatBtn" type="button" aria-label="联系贝贝，查看微信二维码" aria-haspopup="dialog">
+      <img src="assets/wechat_qr.jpg" alt="贝贝微信二维码缩略图">
+      <span>联系贝贝<small>微信扫码</small></span>
+    </button>
     <a href="https://www.douyin.com/user/MS4wLjABAAAARf4dEE_2-VuZRB6bGGcogDDpTrD8hOLirCseIUssn44" target="_blank" rel="noopener" class="header-live"><span class="dot"></span>视频号 @贝贝在重庆</a>
     <button class="burger" id="burger" aria-label="展开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
@@ -950,6 +973,16 @@ a{color:inherit;text-decoration:none}
   <div><a href="https://www.douyin.com/user/MS4wLjABAAAARf4dEE_2-VuZRB6bGGcogDDpTrD8hOLirCseIUssn44" target="_blank">视频号</a>　·　<a href="#routes">回到顶部</a></div>
 </footer>
 
+<!-- 微信二维码弹层 -->
+<div class="wxmask" id="wxmask" role="dialog" aria-label="贝贝微信二维码" aria-modal="true">
+  <div class="wxcard">
+    <span class="x" id="wxclose" role="button" aria-label="关闭">×</span>
+    <img src="assets/wechat_qr.jpg" alt="贝贝微信二维码，扫码添加好友">
+    <h4>加贝贝微信</h4>
+    <p>扫码备注「重庆攻略」，行程、住宿、吃饭都能问</p>
+  </div>
+</div>
+
 <div class="lb" id="lb">
   <span class="x" id="lbclose">×</span>
   <span class="nav prev" id="lbprev">‹</span>
@@ -1021,6 +1054,18 @@ document.getElementById('vclose').addEventListener('click',closeVideo);
 vmask.addEventListener('click',function(e){if(e.target===vmask)closeVideo()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vmask.classList.contains('on'))closeVideo()});
 // 滚动联动导航高亮
+/* 微信二维码弹层 */
+(function(){
+  var btn=document.getElementById('wechatBtn'), mask=document.getElementById('wxmask'), x=document.getElementById('wxclose');
+  if(!btn||!mask) return;
+  function open(){ mask.classList.add('on'); document.body.style.overflow='hidden'; }
+  function close(){ mask.classList.remove('on'); document.body.style.overflow=''; }
+  btn.addEventListener('click',open);
+  x.addEventListener('click',close);
+  mask.addEventListener('click',function(e){ if(e.target===mask) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+
 /* 移动端菜单 */
 (function(){
   var b=document.getElementById('burger'),n=document.getElementById('nav');
