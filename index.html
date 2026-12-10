@@ -795,12 +795,12 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="sec-h"><span class="no">01</span><h2>行程路线</h2><span class="sub">选几天，看对应视频</span></div>
     <div class="tabs">
-      <div class="tab on" data-r="r3">3 天 · 市区精华</div>
-      <div class="tab" data-r="r4">4 天 · 吃住全包</div>
+      <div class="tab" data-r="r3">3 天 · 市区精华</div>
+      <div class="tab on" data-r="r4">4 天 · 吃住全包</div>
       <div class="tab" data-r="r5">5 天 · 山里多待会</div>
     </div>
 
-    <div class="route-panel on" id="r3">
+    <div class="route-panel" id="r3">
       <div class="route-top">
         <div><h3>三天，把市区走透</h3><p>适合第一次来、周末加一天假的人。不早起、不赶场，每天两三个点，留够在江边发呆的时间。第一天上午到、第三天下午走，刚刚好。</p></div>
         <div class="route-facts"><div><span>建议天数</span><b>3 天 2 晚</b></div><div><span>人均花费</span><b>¥800 上下</b></div><div><span>步行强度</span><b>中等偏轻</b></div><div><span>最佳季节</span><b>3–10 月</b></div></div>
@@ -820,7 +820,7 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
 
-    <div class="route-panel" id="r4">
+    <div class="route-panel on" id="r4">
       <div class="route-top">
         <div><h3>四天，吃住游玩门票全包 ⭐</h3><p>抵达就有专车接您入住市区高端酒店，出门步行 2 分钟就是八一好吃街。武隆天坑、仙女山草原、乌江画廊、蚩尤九黎城一次走完，最后一天回到市区打卡经典。四天吃住、游玩门票、接机送站都安排，人均 800。</p></div>
         <div class="route-facts"><div><span>建议天数</span><b>4 天 3 晚</b></div><div><span>人均花费</span><b>¥800 全包</b></div><div><span>包含</span><b>吃住·门票·接送</b></div><div><span>适合</span><b>省心跟游</b></div></div>
@@ -834,10 +834,10 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="day" style="border-top:1px dashed var(--line);padding-top:14px;margin-top:4px"><div class="path" style="font-size:13px">四天玩下来，吃、住、游玩门票、接机送站都安排。<b>人均 800</b></div><div class="note" style="color:var(--red)">我是重庆地导贝贝，让您开心来、满意归。</div></div>
       <div class="video-box" data-vid="7655295172586461171" role="button" tabindex="0">
-        <img loading="lazy" decoding="async" src="assets/fullcover_16.jpg" alt="来重庆正确的游玩顺序">
+        <img loading="lazy" decoding="async" src="assets/r4_cover.jpg" alt="重庆 4 天行程视频封面">
         <span class="dur">▶ 抖音视频</span>
         <span class="play"></span>
-        <span class="cap">4 天怎么玩 · 游玩顺序少走弯路<small>点击播放 · 视频号 @贝贝在重庆</small></span>
+        <span class="cap">4 天吃住全包怎么玩 · 跟着贝贝走<small>点击播放 · 视频号 @贝贝在重庆</small></span>
       </div>
       </div>
     </div>
@@ -1040,7 +1040,7 @@ document.addEventListener('keydown',function(e){
 });
 // 视频弹窗播放（抖音官方播放器，不跳转）
 var vmask=document.getElementById('vmask'),vvideo=document.getElementById('vvideo'),vlink=document.getElementById('vlink'),vtitle=document.getElementById('vtitle');
-var VIDEO_SRC={'7660846441992113434':'assets/beibei_intro.mp4'};
+var VIDEO_SRC={'7660846441992113434':'assets/beibei_intro.mp4','7655295172586461171':'assets/beibei_4day.mp4'};
 function closeVideo(){vmask.classList.remove('on');try{vvideo.pause();vvideo.currentTime=0}catch(e){}document.body.style.overflow=''}
 document.querySelectorAll('.video-box').forEach(function(b){
   function open(){
