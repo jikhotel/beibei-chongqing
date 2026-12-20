@@ -22,6 +22,16 @@
 - `/guide-hongyadong.html` 洪崖洞几点亮灯：19点亮灯、11楼马路对面机位
 - `/guide-hotpot.html` 重庆火锅怎么吃：辣度选择、经典点单、人均80
 - `/guide-transport.html` 重庆旅游交通怎么坐：轨道交通1/2/6号线到各景点
+- `/guide-5days.html` 重庆5天旅游行程：家庭慢游、武隆住一晚
+- `/guide-budget.html` 重庆旅游人均花费：3天/4天/5天花费明细
+- `/guide-best-season.html` 重庆旅游最佳季节：3-4月与9-11月，避开高温与春节
+- `/guide-cableway.html` 长江索道怎么预约：门票20/30元、傍晚最佳
+- `/guide-ciqikou.html` 磁器口怎么玩：9点前人少、往支巷走
+- `/guide-liziba.html` 李子坝轻轨穿楼怎么拍：观景台机位
+- `/guide-jiefangbei.html` 解放碑周边怎么玩：住宿与吃饭
+- `/guide-wulong-9licheng.html` 蚩尤九黎城与乌江画廊：苗族文化+山水
+- `/guide-nanbin.html` 南滨路夜景怎么拍：免费机位
+- `/guide-family.html` 带孩子去重庆旅游：亲子游5天慢游建议
 
 ## 核心结论
 
