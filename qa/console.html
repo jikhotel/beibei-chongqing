@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问答墙 · 管理后台</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--paper:#faf7f2;--card:#fffdfa;--ink:#1a1917;--ink2:#6b685f;--line:#e6e0d5;--red:#c33a2b;--green:#0a8f52;--blue:#2f6f9e;--soft:#f3ede3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+header{padding:26px 0 18px;border-bottom:2px solid var(--ink);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-family:Georgia,"Songti SC",serif;font-size:23px}
+header a{font-size:13px;color:var(--blue);text-decoration:none}
+/* 登录 */
+.login{max-width:380px;margin:70px auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px}
+.login h2{font-size:19px;margin-bottom:18px;text-align:center}
+.login input{width:100%;border:1px solid var(--line);border-radius:5px;padding:11px 12px;font-size:14px;margin-bottom:12px;font-family:inherit}
+.login button{width:100%;background:var(--ink);color:#fff;border:none;border-radius:5px;padding:12px;font-size:14px;cursor:pointer;font-weight:700}
+.login .msg{font-size:13px;color:var(--red);margin-top:10px;text-align:center;min-height:18px}
+/* 面板 */
+.hidden{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.kpi .n{font-family:Georgia,serif;font-size:30px;color:var(--red);font-weight:700}
+.kpi .l{font-size:12px;color:var(--ink2);margin-top:2px}
+.section-t{font-size:15px;font-weight:700;margin:24px 0 12px;padding-left:10px;border-left:3px solid var(--red)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:10px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:100%;max-width:46px;background:linear-gradient(180deg,var(--red),#e06a4a);border-radius:4px 4px 0 0;min-height:3px;position:relative}
+.bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink2)}
+.bar-col .d{font-size:10px;color:var(--ink2);margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12px}
+td .c{font-size:13.5px;color:#2c2a26}
+td img{max-width:80px;max-height:70px;border-radius:4px;display:block;margin-top:6px}
+.btn{font-size:11px;padding:4px 9px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;margin:2px 3px 2px 0}
+.btn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn.rep{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.del{background:#fff;color:var(--red);border-color:var(--red)}
+.replybox{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.replybox input[type=text]{flex:1;min-width:150px;border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:12px}
+.replybox label{font-size:11px;border:1px dashed var(--line);padding:6px 8px;border-radius:4px;cursor:pointer}
+.replybox input[type=file]{display:none}
+.logout{font-size:12px;color:var(--red);background:none;border:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>问答墙 · 管理后台</h1>
+    <div><a href="/qa/" target="_blank">查看前台 ↗</a> <button class="logout" id="logout">退出</button></div>
+  </header>
+
+  <!-- 登录 -->
+  <div class="login" id="loginBox">
+    <h2>🔒 管理员登录</h2>
+    <input id="user" placeholder="账号" autocomplete="username">
+    <input id="pw" type="password" placeholder="密码" autocomplete="current-password">
+    <button id="loginBtn">登录</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <!-- 面板 -->
+  <div id="panel" class="hidden">
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="kViews">0</div><div class="l">总访问量</div></div>
+      <div class="kpi"><div class="n" id="kToday">0</div><div class="l">今日访问</div></div>
+      <div class="kpi"><div class="n" id="kClicks">0</div><div class="l">点击量</div></div>
+      <div class="kpi"><div class="n" id="kPosts">0</div><div class="l">提问总数</div></div>
+      <div class="kpi"><div class="n" id="kSubmits">0</div><div class="l">提交次数</div></div>
+    </div>
+
+    <div class="section-t">📈 近 7 天访问</div>
+    <div class="chart"><div class="bars" id="bars"></div></div>
+
+    <div class="section-t">💬 提问管理（置顶 / 回复 / 删图）</div>
+    <table>
+      <thead><tr><th style="width:60px">ID</th><th>提问</th><th style="width:110px">提问人</th><th style="width:230px">管理</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){ return (s||'').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+async function check(){
+  try{
+    const r = await fetch('/qa/api/check').then(x=>x.json());
+    if(r.authed) showPanel(); else $('loginBox').classList.remove('hidden');
+  }catch(e){ $('loginBox').classList.remove('hidden'); }
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  $('loginMsg').textContent='登录中…';
+  try{
+    const r = await fetch('/qa/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({user:$('user').value, password:$('pw').value})}).then(x=>x.json());
+    if(r.ok){ $('loginBox').classList.add('hidden'); showPanel(); }
+    else $('loginMsg').textContent = r.error || '登录失败';
+  }catch(e){ $('loginMsg').textContent='网络错误'; }
+});
+$('logout').addEventListener('click', async () => {
+  await fetch('/qa/api/logout',{method:'POST'});
+  $('panel').classList.add('hidden'); $('loginBox').classList.remove('hidden');
+});
+
+function showPanel(){
+  $('panel').classList.remove('hidden'); $('loginBox').classList.add('hidden');
+  loadStats(); loadPosts();
+}
+
+async function loadStats(){
+  const r = await fetch('/qa/api/stats').then(x=>x.json());
+  if(!r.ok) return;
+  $('kViews').textContent = r.counts.views||0;
+  $('kToday').textContent = r.today_views||0;
+  $('kClicks').textContent = r.counts.clicks||0;
+  $('kPosts').textContent = r.posts||0;
+  $('kSubmits').textContent = r.counts.submits||0;
+  const max = Math.max(1, ...r.last7.map(x=>x.views));
+  $('bars').innerHTML = r.last7.map(x => {
+    const h = Math.round(x.views/max*100);
+    return `<div class="bar-col"><div class="bar" style="height:${h}%"><span>${x.views}</span></div><div class="d">${x.date.slice(5)}</div></div>`;
+  }).join('');
+}
+
+async function loadPosts(){
+  const r = await fetch('/qa/api/posts').then(x=>x.json());
+  $('rows').innerHTML = (r.posts||[]).map(p => {
+    const imgs = [p.image?`<img src="${esc(p.image)}" alt="提问图">`:'', p.reply_image?`<img src="${esc(p.reply_image)}" alt="回复图">`:''].join('');
+    return `<tr>
+      <td>${p.id}${p.pinned?' 📌':''}</td>
+      <td><div class="c">${esc(p.content)}</div>${p.reply?`<div style="font-size:12px;color:var(--green);margin-top:5px">答：${esc(p.reply)}</div>`:''}${imgs}</td>
+      <td>${esc(p.avatar||'')} ${esc(p.nickname)}<div style="font-size:10px;color:var(--ink2)">${esc(p.created)}</div></td>
+      <td>
+        <button class="btn ${p.pinned?'on':''}" onclick="pin(${p.id},${p.pinned?0:1})">${p.pinned?'取消置顶':'置顶'}</button>
+        <button class="btn del" onclick="del(${p.id})">删除</button>
+        <div class="replybox">
+          <input type="text" id="rep${p.id}" placeholder="输入回复…">
+          <label>图片<input type="file" id="rp${p.id}" accept="image/*" onchange="reply(${p.id})"></label>
+          <button class="btn rep" onclick="reply(${p.id})">回复</button>
+        </div>
+      </td></tr>`;
+  }).join('');
+}
+
+async function pin(id, v){ await fetch('/qa/api/pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,pinned:v})}); loadPosts(); }
+async function del(id){ if(!confirm('确定删除这条提问？')) return; await fetch('/qa/api/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}); loadPosts(); loadStats(); }
+async function reply(id){
+  const text = $('rep'+id).value.trim();
+  const f = $('rp'+id).files[0];
+  let img = null;
+  if(f){
+    img = await new Promise(res => { const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f); });
+  }
+  if(!text && !img){ alert('写点回复或选张图片'); return; }
+  await fetch('/qa/api/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,reply:text,image:img})});
+  loadPosts();
+}
+check();
+</script>
+</body>
+</html>
