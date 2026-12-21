@@ -503,6 +503,8 @@ a{color:inherit;text-decoration:none}
 .nav a:hover{color:var(--red)}
 .nav a{white-space:nowrap;flex:0 0 auto}
 .nav a.on{color:var(--ink);border-bottom:2px solid var(--red);padding-bottom:3px}
+.nav a.nav-ask{background:var(--red);color:#fff;padding:5px 12px;border-radius:14px;font-weight:700}
+.nav a.nav-ask:hover{background:#a92f22;color:#fff}
 .header-live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--paper);background:var(--red);padding:8px 14px;white-space:nowrap;transition:.2s}
 .header-live:hover{background:var(--red-d)}
 .header-live .dot{width:6px;height:6px;background:#b7e4a8;border-radius:50%}
@@ -541,6 +543,8 @@ a{color:inherit;text-decoration:none}
 .hero .lead b{color:var(--ink);font-weight:600}
 .hero-meta{display:flex;gap:22px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px;max-width:430px}
 .hero-meta b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.3}
+.hero-ask{display:inline-block;margin-top:18px;background:var(--red);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px 22px;border-radius:5px}
+.hero-ask:hover{background:#a92f22;color:#fff}
 .hero-pic{position:relative}
 .hero-pic img{width:100%;height:440px;object-fit:cover;filter:saturate(.85) contrast(1.02)}
 .hero-pic .seal{position:absolute;left:-18px;bottom:-18px;width:92px;height:92px;background:var(--red);color:#fff;font-family:var(--serif);font-size:15px;line-height:1.35;display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:2px;transform:rotate(-4deg);box-shadow:0 6px 18px rgba(0,0,0,.12)}
@@ -735,6 +739,7 @@ a{color:inherit;text-decoration:none}
       <a href="#spots">景点攻略</a>
       <a href="#facts">事实表</a>
       <a href="#faq">问答</a>
+      <a href="/qa/" class="nav-ask">我要提问</a>
       <a href="#about">关于贝贝</a>
     </nav>
     <button class="header-wechat" id="wechatBtn" type="button" aria-label="联系贝贝，查看微信二维码" aria-haspopup="dialog">
@@ -757,6 +762,7 @@ a{color:inherit;text-decoration:none}
         <div><b>300+</b>条路线走过</div>
         <div><b>4.9</b>平均分</div>
       </div>
+      <a href="/qa/" class="hero-ask">🙋 有疑问？我要提问 · 问贝贝和山友们 →</a>
     </div>
     <div class="hero-pic">
       <img loading="eager" fetchpriority="high" src="assets/sp_hongyadong_03.jpg" alt="洪崖洞夜景">
@@ -944,6 +950,34 @@ a{color:inherit;text-decoration:none}
       <details class="faq-item"><summary><span class="q">重庆吃火锅容易拉肚子吗？</span></summary><p>外地人常见的做法是直接从微辣或鸳鸯锅开始，逐步加辣。本地人常说的"红汤微辣"对味觉敏感的人已经是很辣。</p></details>
       <details class="faq-item"><summary><span class="q">重庆的坡多，行动不便怎么办？</span></summary><p>优先打车或坐轻轨，核心景点之间都有公交和轨道。穿防滑的平底鞋比运动鞋更实用。</p></details>
       <details class="faq-item"><summary><span class="q">重庆什么季节去最好？</span></summary><p>3 到 4 月和 9 到 11 月最舒服，避开七八月的火炉天和春节的密集人流。雨季带伞，山路台阶多要慢走。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="askwall">
+  <div class="wrap">
+    <div class="sec-h"><span class="no">05</span><h2>更多提问</h2><span class="sub">问贝贝和山友们</span></div>
+    <p style="font-size:14px;color:var(--ink2);margin-bottom:16px">这些是大家问得最多的问题，贝贝都答了。还有别的想问？用特色网名或匿名提问，贝贝和其他山友一起答。</p>
+    <div id="askList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+      <div style="background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:15px 17px">
+        <div style="font-size:12px;color:var(--gold);font-weight:700">📌 经典 · 山城土著·老周</div>
+        <div style="font-size:14px;margin:7px 0">第一次来重庆，3天还是4天合适？不想每天换酒店。</div>
+        <div style="font-size:12.5px;color:var(--green);border-top:1px dashed var(--line);padding-top:8px">💬 3天够走市区；想加武隆就4天，住市区不换酒店。</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:15px 17px">
+        <div style="font-size:12px;color:var(--gold);font-weight:700">📌 经典 · 火锅一级运动员</div>
+        <div style="font-size:14px;margin:7px 0">洪崖洞几点去人最少？拍照机位在哪？</div>
+        <div style="font-size:12.5px;color:var(--green);border-top:1px dashed var(--line);padding-top:8px">💬 19点亮灯，18点半去11楼马路对面占位。</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:15px 17px">
+        <div style="font-size:12px;color:var(--gold);font-weight:700">📌 经典 · 轻轨穿楼观察员</div>
+        <div style="font-size:14px;margin:7px 0">长江索道要提前约吗？现场排多久？</div>
+        <div style="font-size:12.5px;color:var(--green);border-top:1px dashed var(--line);padding-top:8px">💬 要约！小程序提前买，旺季现场排一小时起。</div>
+      </div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a href="/qa/" style="display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px 26px;border-radius:5px">🙋 我要提问 →</a>
+      <a href="/qa/" style="font-size:13px;color:var(--blue);text-decoration:none">查看全部问答与图片 →</a>
     </div>
   </div>
 </section>
